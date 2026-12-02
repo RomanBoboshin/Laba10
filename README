@@ -1,7 +1,6 @@
 START
 # Laba10
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 CLI-утилита для обработки ингредиентов и рецептов. Лабораторная работа № 10
 на основе ЛР № 8.
