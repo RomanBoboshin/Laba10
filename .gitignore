@@ -7,3 +7,5 @@ data/app.log
 .idea/
 .vscode/
 .DS_Store
+*.prof
+data/profile_report.txt

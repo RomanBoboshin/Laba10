@@ -1,6 +1,9 @@
+import logging
 from typing import Callable, Iterable, List, Optional
 
 Operation = Callable[[List[str]], List[str]]
+
+logger = logging.getLogger("recipecli")
 
 
 class CookingPipeline:
@@ -10,19 +13,20 @@ class CookingPipeline:
         self._operations = list(operations)
 
     def process(
-        self,
-        ingredients: List[str],
-        verbose: bool = False,
-        on_step: Optional[Callable[[str, List[str]], None]] = None,
+            self,
+            ingredients: List[str],
+            verbose: bool = False,
+            on_step: Optional[Callable[[str, List[str]], None]] = None,
     ) -> List[str]:
         current = list(ingredients)
-        if verbose:
-            print(f"Начальные ингредиенты: {current}")
+
+        logger.debug(f"Начальные ингредиенты: {current}")
 
         for op in self._operations:
             current = op(current)
-            if verbose:
-                print(f"После '{op.__name__}': {current}")
+
+            logger.debug(f"После '{op.__name__}': {current}")
+
             if on_step is not None:
                 on_step(op.__name__, current)
 
